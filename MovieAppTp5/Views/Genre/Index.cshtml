@@ -1,0 +1,24 @@
+@model IEnumerable<MovieAppTp5.Models.Genre>
+
+<h2>Liste des Genres</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID (Guid)</th>
+            <th>Nom du Genre</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Genre genre in Model)
+        {
+            <tr>
+                <td>@genre.Id</td>
+                <td>@genre.Name</td>
+                <td><a asp-action="Edit" asp-route-id="@genre.Id" class="btn btn-sm btn-warning">Modifier</a></td>
+                <td><a asp-action="Delete" asp-route-id="@genre.Id" class="btn btn-sm btn-danger">supprimer</a></td>
+
+            </tr>
+        }
+    </tbody>
+</table>

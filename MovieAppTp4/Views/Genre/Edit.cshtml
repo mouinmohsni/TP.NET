@@ -1,0 +1,17 @@
+@model MovieAppTp4.Models.Genre
+
+<h2>Modifier le Genre</h2>
+
+<form asp-action="Edit" method="post">
+    
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Name" class="control-label">Nom du Genre :</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+      
+
+    <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

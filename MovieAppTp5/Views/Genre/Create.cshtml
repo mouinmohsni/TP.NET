@@ -1,0 +1,14 @@
+@model MovieAppTp5.Models.Genre
+
+<h2>Ajouter un nouveau Genre</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Name" class="control-label">Nom du Genre :</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+      
+
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</form>

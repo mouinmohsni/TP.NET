@@ -1,0 +1,32 @@
+@model IEnumerable<MovieAppTp4.Models.Customer>
+
+    <h2> Index</h2>
+<a asp-action="Create" class="btn btn-success">Créer un nouveau client</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID </th>
+            <th>Nom du client</th>
+            <th>DiscounteRate</th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Customer Customer in Model)
+        {
+            <tr>
+                <td>@Customer.Id</td>
+                <td>@Customer.Name</td>
+                <td>@Customer.MembershipType?.DiscountRate</td>
+                <td><a asp-action="Edit" asp-route-id="@Customer.Id" class="btn btn-sm btn-warning">Modifier</a></td>
+                <td><a asp-action="Detail" asp-route-id="@Customer.Id" class="btn btn-sm btn-primary ">Detail</a></td>
+                <td><a asp-action="Delete" asp-route-id="@Customer.Id" class="btn btn-sm btn-danger">supprimer</a></td>
+                
+
+            </tr>
+        }
+    </tbody>
+</table>

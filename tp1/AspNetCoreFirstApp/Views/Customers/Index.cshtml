@@ -1,0 +1,26 @@
+@model AspNetCoreFirstApp.ViewModels.RandomMovieViewModel
+
+<h2>Profil du Client</h2>
+<div class="card" style="padding: 15px; margin-bottom: 20px;">
+    <p><strong>ID Client :</strong> @Model.Customer?.Id</p>
+    <p><strong>Nom :</strong> @Model.Customer?.Name</p>
+</div>
+
+<h3>Films loués par ce client :</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID Film</th>
+            <th>Titre</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model.Movies!)
+        {
+            <tr>
+                <td><a href="/movie/detail/@movie.Id">@movie.Id</a> </td>
+                <td> <a href="/movie/detail/@movie.Id">@movie.Name</a> </td>
+            </tr>
+        }
+    </tbody>
+</table>

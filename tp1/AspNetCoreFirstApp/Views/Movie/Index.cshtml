@@ -1,0 +1,8 @@
+@model IEnumerable<AspNetCoreFirstApp.Models.Movie>
+
+<h2>Test Vue Index</h2>
+
+@foreach (Movie item in Model)
+{
+    <h3>@item.Name</h3>
+}
